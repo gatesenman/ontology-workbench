@@ -22,6 +22,8 @@ jobs:
   engines:
     name: Build Windows CPU engines (llama.cpp b12359, MinGW-w64)
     runs-on: ubuntu-24.04
+    # Debian 13 ships MinGW-w64 v12 headers (needed by llama.cpp b12359); same toolchain as the local build.
+    container: debian:trixie
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -34,8 +36,8 @@ jobs:
       - name: Install MinGW-w64 toolchain
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends mingw-w64 ninja-build cmake
+          apt-get update
+          apt-get install -y --no-install-recommends mingw-w64 ninja-build cmake curl ca-certificates
       - name: Build engines from pinned source tarball
         if: steps.cache.outputs.cache-hit != 'true'
         run: sh scripts/ci/build-windows-engines.sh
