@@ -49,6 +49,8 @@ jobs:
             .ci-engines/*.exe
             .ci-engines/ENGINES-SHA256.txt
           retention-days: 3
+          include-hidden-files: true
+          if-no-files-found: error
 
   windows:
     name: Test, package and verify on Windows
@@ -133,6 +135,7 @@ jobs:
             resources/local-model/manifest.json
             .ci-engines/ENGINES-SHA256.txt
           retention-days: 14
+          include-hidden-files: true
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
