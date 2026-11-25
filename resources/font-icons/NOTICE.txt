@@ -1,0 +1,7 @@
+Codicons 0.0.46-24
+Copyright (c) Microsoft Corporation and contributors.
+Source: https://github.com/microsoft/vscode-codicons
+Font and icon artwork: Creative Commons Attribution 4.0 International (CC-BY-4.0).
+https://creativecommons.org/licenses/by/4.0/
+Code: MIT (LICENSE-CODE).
+The font is redistributed byte-for-byte unchanged. Application CSS selects and renames the font family for local-only use. No Microsoft endorsement or trademark rights are implied.

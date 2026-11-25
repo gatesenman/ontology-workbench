@@ -1,0 +1,132 @@
+{
+  "name": "ontology-workbench-desktop",
+  "version": "0.6.0-dev.1",
+  "private": true,
+  "type": "module",
+  "description": "Local-first Chinese desktop ontology workbench",
+  "license": "Apache-2.0",
+  "main": "dist-node-v10/electron/main.js",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.json --noEmit",
+    "build": "npm run prepare:assets && npm run typecheck && tsc -p tsconfig.node.json && vite build",
+    "test": "npm run prepare:assets && tsc -p tsconfig.node.json && vitest run",
+    "start": "electron .",
+    "preview": "node dist-node-v10/preview/main.js",
+    "package:linux:dir": "electron-builder --linux --x64 --dir",
+    "package:linux": "electron-builder --linux deb --x64",
+    "package:win": "electron-builder --win zip --x64",
+    "package:win:installer": "electron-builder --win nsis --x64",
+    "setup:electron": "install-electron",
+    "prepare:assets": "node scripts/prepare-icon-font.mjs && node scripts/collect-licenses.mjs && node scripts/prepare-product-content.mjs",
+    "package:win:all": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "local.ontology.workbench.dev",
+    "productName": "语义工作台 Ontology Workbench",
+    "asar": true,
+    "files": [
+      "dist-node-v10/**",
+      "dist-v10/**",
+      "package.json",
+      "resources/**"
+    ],
+    "directories": {
+      "output": "release-v11"
+    },
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "category": "Development",
+      "maintainer": "Ontology Workbench Development <noreply@example.invalid>",
+      "icon": "resources/icon.png",
+      "executableName": "ontology-workbench-desktop",
+      "extraResources": [
+        {
+          "from": "local-bundle/packaged/engines/linux-x64",
+          "to": "local-inference/engines/linux-x64",
+          "filter": [
+            "**/*"
+          ]
+        }
+      ]
+    },
+    "extraMetadata": {
+      "description": "Unsigned development candidate. Local AI, reviewed objects/keys/FK, native format export. Metadata only; full upstream services and native Windows not verified."
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "artifactName": "Ontology-Workbench-Dev-${version}-win-${arch}.${ext}",
+      "signExecutable": false,
+      "icon": "resources/icon.ico",
+      "extraResources": [
+        {
+          "from": "local-bundle/packaged/engines/win32-x64",
+          "to": "local-inference/engines/win32-x64",
+          "filter": [
+            "**/*"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "zh_CN",
+        "en_US"
+      ],
+      "shortcutName": "语义工作台 Ontology Workbench",
+      "uninstallDisplayName": "语义工作台 Ontology Workbench ${version}（开发版）",
+      "language": "2052",
+      "installerIcon": "resources/icon.ico",
+      "uninstallerIcon": "resources/icon.ico",
+      "installerHeaderIcon": "resources/icon.ico",
+      "runAfterFinish": false
+    },
+    "copyright": "Copyright © 2026 Ontology Workbench contributors",
+    "extraResources": [
+      {
+        "from": "user-guide",
+        "to": "使用指南",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "artifactName": "Ontology-Workbench-Dev-${version}-${os}-${arch}.${ext}",
+    "afterPack": "scripts/link-packaged-model.cjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sql.js": "^1.17.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.16.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "@vscode/codicons": "0.0.46-24",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0",
+    "jsdom": "^31.0.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  },
+  "author": "Ontology Workbench Development",
+  "overrides": {
+    "minimatch@>=7.0.0 <11.0.1": "^11.0.1"
+  }
+}

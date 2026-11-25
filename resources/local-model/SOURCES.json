@@ -1,0 +1,25 @@
+{
+  "modelRepository": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "modelCommit": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "runtimeTag": "b12359",
+  "sources": [
+    {
+      "filename": "model.gguf",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "bytes": 1117320736
+    },
+    {
+      "filename": "linux-runtime.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12359/llama-b12359-bin-ubuntu-x64.tar.gz",
+      "sha256": "0bc1f091e8916102b6d8f2cf944233a620e90a0f856c72d0ce41150c65c2e72e",
+      "bytes": 23311084
+    },
+    {
+      "filename": "win-runtime.zip",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12359/llama-b12359-bin-win-cpu-x64.zip",
+      "sha256": "837c1655e87df3b66989f4be33a792a1399c785bf259038dc75c900096683e69",
+      "bytes": 25097509
+    }
+  ]
+}

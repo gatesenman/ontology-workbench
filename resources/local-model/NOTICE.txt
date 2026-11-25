@@ -1,0 +1,5 @@
+Default model: Qwen/Qwen2.5-1.5B-Instruct-GGUF, Alibaba Cloud, Apache-2.0, unmodified Q4_K_M weights.
+Pinned model commit: 91cad51170dc346986eccefdc2dd33a9da36ead9.
+Runtime: ggml-org/llama.cpp b12359, MIT. CPU-only, no tools, UI, model downloads or external services enabled by the application.
+Linux runtime: official release bytes; Windows runtime: source-built with MinGW-w64, linked GCC C++ runtime under GPL-3.0 with GCC Runtime Library Exception 3.1; MinGW runtime notices included. No NVIDIA, Qwen, Microsoft or llama.cpp endorsement implied.
+This integration generates bounded term drafts in the upstream Auto Ontology document format. It does not implement the full upstream Python/Postgres/domain/embedding/SQL pipeline.

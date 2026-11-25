@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "model": {
+    "path": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "bytes": 1117320736,
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+  },
+  "modelId": "Qwen2.5-1.5B-Instruct \u00b7 Q4_K_M",
+  "engineVersion": "llama.cpp b12359 CPU",
+  "platforms": {
+    "linux-x64": {
+      "executable": "engines/linux-x64/llama-server",
+      "files": [
+        {
+          "path": "engines/linux-x64/libggml-base.so",
+          "bytes": 937456,
+          "sha256": "10abbb3b99f8f6bc661ce371f1cd53a8c8b2ea5d487f5c6c66362c6c06825572"
+        },
+        {
+          "path": "engines/linux-x64/libggml-base.so.1",
+          "bytes": 937456,
+          "sha256": "10abbb3b99f8f6bc661ce371f1cd53a8c8b2ea5d487f5c6c66362c6c06825572"
+        },
+        {
+          "path": "engines/linux-x64/libggml-base.so.1.0.0",
+          "bytes": 937456,
+          "sha256": "10abbb3b99f8f6bc661ce371f1cd53a8c8b2ea5d487f5c6c66362c6c06825572"
+        },
+        {
+          "path": "engines/linux-x64/libggml-cpu-alderlake.so",
+          "bytes": 1455560,
+          "sha256": "8b658da18abbf3e00035f094e3577308e17fe94537876e3311be17324a673913"
+        },
+        {
+          "path": "engines/linux-x64/libggml-cpu-cannonlake.so",
+          "bytes": 1614480,
+          "sha256": "ce45be654d6a9db4fd703cb9471838b41ee446279600686acceb0220668239d0"
+        },
+        {
+          "path": "engines/linux-x64/libggml-cpu-cascadelake.so",
+          "bytes": 1630568,
+          "sha256": "79ba6d0ada8f6e687310b2f9bb4ec5e5e801c36c2df0d7df311da3c9f2f605f1"
+        },
+        {
+          "path": "engines/linux-x64/libggml-cpu-cooperlake.so",
+          "bytes": 1630640,
+          "sha256": "ecbc9949341f86ffcb9a03ae120edde0743f17d69a935159d29099745214a102"
+        },
+        {
+          "path": "engines/linux-x64/libggml-cpu-haswell.so",
+          "bytes": 1455560,
+          "sha256": "84cd6665e5159ec4bfeab4396be4f7376eb6a900d1c85e4e9b71651712d624d4"
+        },
+        {
+          "path": "engines/linux-x64/libggml-cpu-icelake.so",
+          "bytes": 1630568,
+          "sha256": "4d2dcb98a9767959877c17313658819b902ebf795926a7d3f96b8dd693c91fa6"
+        },
+        {
+          "path": "engines/linux-x64/libggml-cpu-ivybridge.so",
+          "bytes": 1395272,
+          "sha256": "a241343bdc775bb4b5dfbcd5a2a3b8e480483c3e7e3f85b0e3a04da13f84c2d5"
+        },
+        {
+          "path": "engines/linux-x64/libggml-cpu-piledriver.so",
+          "bytes": 1391176,
+          "sha256": "e68c0afcc09c6f5686f1bea4d549b914f5c85e50becce3c0efacc403519d03fe"
+        },
+        {
+          "path": "engines/linux-x64/libggml-cpu-sandybridge.so",
+          "bytes": 1364536,
+          "sha256": "1a3aa7e65ccd2a01c73aea01c8d83bcff7cd4e5997dc7c408e30df6988de1052"
+        },
+        {
+          "path": "engines/linux-x64/libggml-cpu-sapphirerapids.so",
+          "bytes": 1896936,
+          "sha256": "8439c84e7a8a8cad054b742744891e3aacc4253d8a92cf7e08104f035039449d"
+        },
+        {
+          "path": "engines/linux-x64/libggml-cpu-skylakex.so",
+          "bytes": 1614480,
+          "sha256": "5a4bca5870a4fe3ed4baa9086336ae42c99c21e0e2edc3ed26ec09e688427ab9"
+        },
+        {
+          "path": "engines/linux-x64/libggml-cpu-sse42.so",
+          "bytes": 976272,
+          "sha256": "1b049bc190a616c4bf8fbb8c401d90c233d8ec352d1271440980f186f9e82eb1"
+        },
+        {
+          "path": "engines/linux-x64/libggml-cpu-x64.so",
+          "bytes": 972296,
+          "sha256": "e848c48a412f32144b5b4db23f1650f9f3bb93a35a03df1d1dab05795011f821"
+        },
+        {
+          "path": "engines/linux-x64/libggml-cpu-zen4.so",
+          "bytes": 1630640,
+          "sha256": "652efed2a8a93680bb3bfc9ee0cd95a0689d125e5304964252dd81b7aa97561a"
+        },
+        {
+          "path": "engines/linux-x64/libggml.so",
+          "bytes": 51040,
+          "sha256": "405441c70127eb7fbf000ee9681a8ef9e4a540f151bed57d1475b8115b6b46d4"
+        },
+        {
+          "path": "engines/linux-x64/libggml.so.1",
+          "bytes": 51040,
+          "sha256": "405441c70127eb7fbf000ee9681a8ef9e4a540f151bed57d1475b8115b6b46d4"
+        },
+        {
+          "path": "engines/linux-x64/libggml.so.1.0.0",
+          "bytes": 51040,
+          "sha256": "405441c70127eb7fbf000ee9681a8ef9e4a540f151bed57d1475b8115b6b46d4"
+        },
+        {
+          "path": "engines/linux-x64/libllama-common.so",
+          "bytes": 6910288,
+          "sha256": "815245fc1f463a246c57e0a852c2a28603d83105c8796b2aec1649897ec92763"
+        },
+        {
+          "path": "engines/linux-x64/libllama-common.so.1",
+          "bytes": 6910288,
+          "sha256": "815245fc1f463a246c57e0a852c2a28603d83105c8796b2aec1649897ec92763"
+        },
+        {
+          "path": "engines/linux-x64/libllama-common.so.1.0.0",
+          "bytes": 6910288,
+          "sha256": "815245fc1f463a246c57e0a852c2a28603d83105c8796b2aec1649897ec92763"
+        },
+        {
+          "path": "engines/linux-x64/libllama-server-impl.so",
+          "bytes": 8498728,
+          "sha256": "a2341ad7ef080e98ea20370f853f18179c5280f717c5c074a793089484083159"
+        },
+        {
+          "path": "engines/linux-x64/libllama.so",
+          "bytes": 5470920,
+          "sha256": "68afafad948a419d573717ff9c0de1571fcb5abd15349ddf2d2389b760a9e905"
+        },
+        {
+          "path": "engines/linux-x64/libllama.so.1",
+          "bytes": 5470920,
+          "sha256": "68afafad948a419d573717ff9c0de1571fcb5abd15349ddf2d2389b760a9e905"
+        },
+        {
+          "path": "engines/linux-x64/libllama.so.1.0.0",
+          "bytes": 5470920,
+          "sha256": "68afafad948a419d573717ff9c0de1571fcb5abd15349ddf2d2389b760a9e905"
+        },
+        {
+          "path": "engines/linux-x64/libmtmd.so",
+          "bytes": 2341720,
+          "sha256": "b37cbea062e56075038662fb255c9ab2cc2f6a96f643ceb970e45648d58f51cf"
+        },
+        {
+          "path": "engines/linux-x64/libmtmd.so.1",
+          "bytes": 2341720,
+          "sha256": "b37cbea062e56075038662fb255c9ab2cc2f6a96f643ceb970e45648d58f51cf"
+        },
+        {
+          "path": "engines/linux-x64/libmtmd.so.1.0.0",
+          "bytes": 2341720,
+          "sha256": "b37cbea062e56075038662fb255c9ab2cc2f6a96f643ceb970e45648d58f51cf"
+        },
+        {
+          "path": "engines/linux-x64/llama-server",
+          "bytes": 17864,
+          "sha256": "cf07a7d6b6d2c61064105cc0a81360cb5830aacd3d1a949b80eaea3a96fa409f"
+        }
+      ]
+    },
+    "win32-x64": {
+      "executable": "engines/win32-x64/llama-server.exe",
+      "files": [
+        {
+          "path": "engines/win32-x64/cpu-probe.exe",
+          "bytes": 112911,
+          "sha256": "18e2a91cee04bb8ac6bce8fc6478f1c6139a5a0691d5fcc163efd254fba804f2"
+        },
+        {
+          "path": "engines/win32-x64/llama-server-avx2.exe",
+          "bytes": 21188210,
+          "sha256": "270a191c9f050fdb229866e2d33d008f73196938cf439fc0cc0a4236943c47b5"
+        },
+        {
+          "path": "engines/win32-x64/llama-server.exe",
+          "bytes": 20694325,
+          "sha256": "1dfe11e067639b07c99b31aeaf1ec9dfc9f98aca88a3b0602efbe783f685e0fb"
+        }
+      ],
+      "cpuProbe": "engines/win32-x64/cpu-probe.exe",
+      "avx2Executable": "engines/win32-x64/llama-server-avx2.exe"
+    }
+  }
+}

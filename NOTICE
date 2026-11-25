@@ -1,0 +1,22 @@
+Ontology Workbench / 语义工作台 — independent development candidate (unsigned).
+
+Based on / compatible with Auto Ontology:
+https://github.com/NVIDIA/auto-ontology
+Pinned upstream commit: f3c310c7a279fcdfadf559d3fd7cd34e976d73e0
+Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES.
+Licensed under Apache-2.0. See LICENSE, resources/upstream-LICENSE.txt,
+resources/UPSTREAM-NOTICE.txt and resources/upstream-OPEN_SOURCE_NOTICE.
+This is NOT an official NVIDIA application and NOT a full upstream implementation.
+
+Codicons font: Microsoft Corporation and contributors, CC-BY-4.0;
+font unchanged, local CSS selection adapted; code MIT. See resources/font-icons/.
+
+Dependency notices: resources/dependency-licenses/.
+Default local model and CPU runtime licenses: resources/local-model/.
+  - Qwen2.5-1.5B-Instruct GGUF (Q4_K_M), Alibaba Cloud, Apache-2.0, unmodified weights.
+  - llama.cpp b12359 (ggml-org), MIT. Windows engines are built from the pinned
+    official source tarball with MinGW-w64 in CI (GCC runtime: GPL-3.0 with
+    GCC Runtime Library Exception 3.1).
+Model weights and native inference binaries are NOT stored in this source repository;
+the release workflow downloads/builds them from pinned, SHA256-verified sources.
+No vendor endorsement, trademark license, Windows certification or code signing is implied.

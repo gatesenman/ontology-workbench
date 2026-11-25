@@ -1,0 +1,44 @@
+/* Codicons 0.0.46-24, Microsoft Corporation, CC-BY-4.0. Font unchanged; CSS selection adapted. See About / Third-party licenses. */
+@font-face{font-family:"Workbench Codicons";src:url("./assets/codicon.ttf") format("truetype");font-weight:normal;font-style:normal;font-display:block;}
+.codicon{font-family:"Workbench Codicons"!important;font-style:normal;font-weight:normal;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;vertical-align:-2px;text-transform:none;letter-spacing:0;user-select:none;speak:never;}
+.codicon-add::before{content:"\ea60"}
+.codicon-folder-opened::before{content:"\eaf7"}
+.codicon-save::before{content:"\eb4b"}
+.codicon-export::before{content:"\ebac"}
+.codicon-beaker::before{content:"\ea79"}
+.codicon-sparkle::before{content:"\ec10"}
+.codicon-book::before{content:"\eaa4"}
+.codicon-settings-gear::before{content:"\eb51"}
+.codicon-ellipsis::before{content:"\ea7c"}
+.codicon-refresh::before{content:"\eb37"}
+.codicon-chevron-down::before{content:"\eab4"}
+.codicon-chevron-right::before{content:"\eab6"}
+.codicon-database::before{content:"\eace"}
+.codicon-table::before{content:"\ebb7"}
+.codicon-symbol-class::before{content:"\eb5b"}
+.codicon-pass::before{content:"\eba4"}
+.codicon-circle-outline::before{content:"\eabc"}
+.codicon-references::before{content:"\eb36"}
+.codicon-symbol-namespace::before{content:"\ea8b"}
+.codicon-close::before{content:"\ea76"}
+.codicon-loading::before{content:"\eb19"}
+.codicon-warning::before{content:"\ea6c"}
+.codicon-error::before{content:"\ea87"}
+.codicon-info::before{content:"\ea74"}
+.codicon-check::before{content:"\eab2"}
+.codicon-shield::before{content:"\eb53"}
+.codicon-circle-filled::before{content:"\ea71"}
+.codicon-history::before{content:"\ea82"}
+.codicon-search::before{content:"\ea6d"}
+.codicon-file-code::before{content:"\eae9"}
+.codicon-key::before{content:"\eb11"}
+.codicon-eye::before{content:"\ea70"}
+.codicon-debug-stop::before{content:"\ead7"}
+.codicon-play::before{content:"\eb2c"}
+.codicon-package::before{content:"\eb29"}
+.codicon-verified::before{content:"\eb77"}
+.codicon-question::before{content:"\eb32"}
+.codicon-edit::before{content:"\ea73"}
+.codicon-files::before{content:"\eaf0"}
+.codicon-project::before{content:"\eb30"}
+.codicon-checklist::before{content:"\eab3"}

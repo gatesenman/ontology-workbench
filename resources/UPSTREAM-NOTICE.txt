@@ -1,0 +1,11 @@
+Auto Ontology format compatibility reference
+Upstream: https://github.com/NVIDIA/auto-ontology
+Commit: f3c310c7a279fcdfadf559d3fd7cd34e976d73e0
+Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Apache-2.0
+
+The desktop application independently implements bounded native model validation and SQLite metadata extraction. It does not include or run NVIDIA model weights, the Python ontology generation pipeline, or the Postgres server. It is not an official NVIDIA product.
+The original schema defines table.pk as column names, not column IDs.
+Local review flags are project metadata and are not exported as upstream certification.
+
+Version 0.2 includes the _SYSTEM prompt from auto_ontology/semantic/term_extractor.py (NVIDIA copyright, Apache-2.0), adapted with stricter output validation and privacy boundaries for a stateless desktop term-draft adapter. It does not run the full Python compilation pipeline.

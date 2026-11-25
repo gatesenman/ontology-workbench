@@ -1,0 +1,47 @@
+# Dependencies, build outputs and caches
+node_modules/
+local-bundle/
+runtime-sources/
+dist*/
+release*/
+artifacts/
+coverage/
+.cache/
+.vite/
+# Credentials and local settings: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+# Project stores, row data, backups and acceptance artifacts
+.preview-data*/
+.electron*/
+.evidence*/
+evidence/
+*.owproject
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.log
+*.gguf
+*.safetensors
+*.onnx
+# Generated distribution binaries
+*.exe
+*.dll
+*.so
+*.dylib
+*.zip
+*.7z
+*.deb
+*.AppImage
+.DS_Store
+Thumbs.db
+.ci-work/
+.ci-engines/
+.ci-model/

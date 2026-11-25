@@ -1,0 +1,155 @@
+name: Release (Windows installer)
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  LLAMA_TAG: b12359
+  MODEL_URL: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf
+  MODEL_SHA256: 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
+  MODEL_FILE: qwen2.5-1.5b-instruct-q4_k_m.gguf
+
+jobs:
+  engines:
+    name: Build Windows CPU engines (llama.cpp b12359, MinGW-w64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore engine cache
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: .ci-engines
+          key: win-engines-${{ env.LLAMA_TAG }}-${{ hashFiles('scripts/ci/build-windows-engines.sh', 'scripts/cpu-probe.c') }}
+      - name: Install MinGW-w64 toolchain
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends mingw-w64 ninja-build cmake
+      - name: Build engines from pinned source tarball
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: sh scripts/ci/build-windows-engines.sh
+      - run: cat .ci-engines/ENGINES-SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-engines
+          path: |
+            .ci-engines/*.exe
+            .ci-engines/ENGINES-SHA256.txt
+          retention-days: 3
+
+  windows:
+    name: Test, package and verify on Windows
+    needs: engines
+    runs-on: windows-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.22.1"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check tag matches package version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          v=$(node -p "require('./package.json').version")
+          test "v$v" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != package v$v"; exit 1; }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm test
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-engines
+          path: .ci-engines
+      - name: Restore model cache
+        id: model-cache
+        uses: actions/cache@v4
+        with:
+          path: .ci-model
+          key: model-${{ env.MODEL_SHA256 }}
+      - name: Download pinned model
+        if: steps.model-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p .ci-model
+          curl -fL --retry 5 --retry-delay 10 -o ".ci-model/$MODEL_FILE.partial" "$MODEL_URL"
+          echo "$MODEL_SHA256  .ci-model/$MODEL_FILE.partial" | sha256sum -c -
+          mv ".ci-model/$MODEL_FILE.partial" ".ci-model/$MODEL_FILE"
+      - name: Assemble local AI bundle (verifies SHA256, refreshes manifest)
+        run: node scripts/ci/assemble-windows-bundle.mjs .ci-engines ".ci-model/$MODEL_FILE"
+      - name: Build NSIS installer and ZIP (unsigned)
+        run: npx electron-builder --win nsis zip --x64 --publish never
+      - name: Verify unpacked app (asar contents, model/engine hashes)
+        run: node scripts/verify-desktop-package.mjs release-v11/win-unpacked
+      - name: Verify installer and ZIP payloads byte-match the unpacked app
+        run: python scripts/verify-installer-v11.py ci-verify
+      - name: Size check and SHA256SUMS
+        id: sums
+        run: |
+          v=$(node -p "require('./package.json').version")
+          exe="Ontology-Workbench-Dev-$v-win-x64.exe"
+          zip="Ontology-Workbench-Dev-$v-win-x64.zip"
+          limit=$((2*1024*1024*1024))
+          for f in "$exe" "$zip"; do
+            s=$(stat -c %s "release-v11/$f")
+            echo "$f $s bytes"
+            test "$s" -lt "$limit" || { echo "$f exceeds the 2 GiB release asset limit"; exit 1; }
+          done
+          (cd release-v11 && sha256sum "$exe" "$zip" > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          echo "exe=$exe" >> "$GITHUB_OUTPUT"
+          echo "zip=$zip" >> "$GITHUB_OUTPUT"
+      - name: Upload verification reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-reports
+          path: |
+            release-v11/SHA256SUMS.txt
+            ci-verify/
+            resources/local-model/manifest.json
+            .ci-engines/ENGINES-SHA256.txt
+          retention-days: 14
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pre=""
+          case "$GITHUB_REF_NAME" in *-*) pre="--prerelease";; esac
+          cat > release-notes.md <<NOTES
+          语义工作台 Ontology Workbench ${GITHUB_REF_NAME}（未签名开发测试版）
+
+          由 GitHub Actions 在 windows-latest 上构建，运行记录：${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+          - ${{ steps.sums.outputs.exe }}：NSIS 安装程序（可选安装目录，卸载不删除项目数据）
+          - ${{ steps.sums.outputs.zip }}：解压即用目录包
+          - SHA256SUMS.txt：校验值
+
+          内置 Qwen2.5-1.5B-Instruct Q4_K_M 本地模型（官方固定提交，SHA256 校验）和由 llama.cpp b12359 官方源码构建的 Windows CPU 引擎（通用 + AVX2）。
+          未进行代码签名，Windows 可能提示 SmartScreen；未经过人工 Windows 实机安装/升级/卸载验收，不是正式企业发行版。
+          NOTES
+          sed -i 's/^          //' release-notes.md
+          gh release create "$GITHUB_REF_NAME" $pre --verify-tag \
+            --title "语义工作台 Ontology Workbench $GITHUB_REF_NAME" \
+            --notes-file release-notes.md \
+            "release-v11/${{ steps.sums.outputs.exe }}" \
+            "release-v11/${{ steps.sums.outputs.zip }}" \
+            "release-v11/SHA256SUMS.txt"
