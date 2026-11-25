@@ -79,7 +79,10 @@ jobs:
           test "v$v" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != package v$v"; exit 1; }
       - run: npm ci --no-audit --no-fund
       - run: npm run build
-      - run: npm test
+      - name: npm test (Windows)
+        env:
+          CHROME: C:\Program Files\Google\Chrome\Application\chrome.exe
+        run: npm test
       - uses: actions/download-artifact@v4
         with:
           name: windows-engines

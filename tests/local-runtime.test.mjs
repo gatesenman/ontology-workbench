@@ -114,7 +114,8 @@ it("engine immediate exit produces recoverable start failure", async () => {
   expect(runtime.enginePid).toBeUndefined();
   expect(runtime.status().state).toBe("error");
 });
-it("hung engine startup times out, stops owned child, then allows recheck", async () => {
+// POSIX /bin/sh fixture; not runnable as a Windows executable (covered on Linux CI).
+it.skipIf(process.platform === "win32")("hung engine startup times out, stops owned child, then allows recheck", async () => {
   const { runtime } = await setup("#!/bin/sh\nexec /bin/sleep 10\n", 250);
   await expect(
     runtime.ensure(new AbortController().signal),
@@ -123,7 +124,8 @@ it("hung engine startup times out, stops owned child, then allows recheck", asyn
   await runtime.inspect();
   expect(runtime.status().state).toBe("idle");
 });
-it("cancel during startup frees process and returns cancellable state", async () => {
+// POSIX /bin/sh fixture; not runnable as a Windows executable (covered on Linux CI).
+it.skipIf(process.platform === "win32")("cancel during startup frees process and returns cancellable state", async () => {
   const { runtime } = await setup("#!/bin/sh\nexec /bin/sleep 10\n", 5000);
   const c = new AbortController();
   const waiting = runtime.ensure(c.signal);
