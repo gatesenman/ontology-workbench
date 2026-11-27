@@ -1,0 +1,22 @@
+{
+  "sandboxFlags": [
+    "--no-sandbox was not passed"
+  ],
+  "notes": [],
+  "status": "passed",
+  "ui": {
+    "mode": "desktop",
+    "version": "测试版 0.7.0-dev.1",
+    "healthVersion": "0.7.0-dev.1",
+    "firstRun": true,
+    "healthStatus": "ready",
+    "starter": false,
+    "empty": true,
+    "starterText": "本机还没有项目三步开始：创建或导入结构，核对术语并保存审核，再导出或备份。无需配置环境或密钥。新建空白项目导入本地文件打开合成演示",
+    "backupMenu": true,
+    "activityMenu": true,
+    "nodeInRenderer": "undefined",
+    "processInRenderer": "undefined"
+  },
+  "dataDir": "/tmp/ontology-gui-07-s0b3X8"
+}

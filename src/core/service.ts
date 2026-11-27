@@ -8,6 +8,9 @@ import { ProjectStore } from "./store.js";
 import { importFile } from "./importer.js";
 import { exportNative } from "./interchange.js";
 import { demoModel } from "./demo.js";
+import { describeImportFailure, importBasename, isOwprojectName, safeDownloadName } from "./filenames.js";
+import { WorkspaceState } from "./workspace-state.js";
+import path from "node:path";
 
 import type { GenerationEngine } from "./ai/engine.js";
 import type { ApplicationHealth } from "./health.js";
@@ -18,7 +21,15 @@ export class DesktopService {
     private readonly store: ProjectStore,
     private readonly generation?: GenerationEngine,
     private readonly health?: ApplicationHealth,
+    private workspace?: WorkspaceState,
   ) {this.mappings=new MappingEngine(store);this.assistance=new AssistanceEngine(store,generation);}
+  private async state(): Promise<WorkspaceState> {
+    if (!this.workspace) {
+      this.workspace = new WorkspaceState(path.join(this.store.root, "_workspace"));
+      await this.workspace.init();
+    }
+    return this.workspace;
+  }
   async execute(raw: unknown): Promise<Result> {
     const input = commandSchema.safeParse(raw);
     if (!input.success)
@@ -40,6 +51,7 @@ export class DesktopService {
         "ai.job.get",
         "ai.cancel",
         "mapping.get", "mapping.cancel", "mapping.preview", "project.backup", "assist.rules", "assist.plan", "assist.cancel",
+        "prefs.get", "draft.get", "activity.list",
       ]);
       if (
         this.health?.current().status === "blocked" &&
@@ -134,17 +146,20 @@ export class DesktopService {
           };
           break;
         case "import": {
-          if(/^[^/\\\x00-\x1f]+\.owproject$/i.test(command.filename)) {
+          const sourceName = importBasename(command.filename);
+          if (!sourceName)
+            throw new AppError("UNSUPPORTED_FORMAT", "文件名无效。请重新选择本地文件。");
+          if (isOwprojectName(sourceName)) {
             const backup=parseBackup(command.content);
-            value={kind:"project",project:await this.store.create({name:command.name,source:"native",sourceName:command.filename,warnings:backup.warnings,model:backup.model,reviewedTermIds:backup.reviewedTermIds,mapping:backup.mapping})};break;
+            value={kind:"project",project:await this.store.create({name:command.name,source:"native",sourceName,warnings:backup.warnings,model:backup.model,reviewedTermIds:backup.reviewedTermIds,mapping:backup.mapping})};break;
           }
-          const imported = await importFile(command.filename, command.content);
+          const imported = await importFile(sourceName, command.content);
           value = {
             kind: "project",
             project: await this.store.create({
               name: command.name,
               source: imported.source,
-              sourceName: command.filename,
+              sourceName,
               warnings: imported.warnings,
               model: imported.model,
               mapping:{...emptyMapping(),declaredKeys:imported.declaredKeys},
@@ -199,7 +214,7 @@ export class DesktopService {
           const exported = exportNative(project.model);
           value = {
             kind: "export",
-            filename: `ontology-${project.id.slice(0, 8)}.yaml`,
+            filename: safeDownloadName(project.name, `ontology-${project.id.slice(0, 8)}`, "yaml"),
             ...exported,
           };
           break;
@@ -210,6 +225,46 @@ export class DesktopService {
             project: await this.store.recover(command.id),
           };
           break;
+        case "prefs.get":
+          value = { kind: "prefs", prefs: await (await this.state()).prefs() };
+          break;
+        case "prefs.set":
+          value = {
+            kind: "prefs",
+            prefs: await (await this.state()).setPrefs({
+              guideDismissed: command.guideDismissed,
+            }),
+          };
+          break;
+        case "draft.get":
+          value = {
+            kind: "draft",
+            draft: await (await this.state()).getDraft(command.projectId),
+          };
+          break;
+        case "draft.save": {
+          const workspace = await this.state();
+          value = {
+            kind: "draft",
+            draft: await workspace.saveDraft({
+              projectId: command.projectId,
+              projectRevision: command.projectRevision,
+              termId: command.termId,
+              name: command.name,
+              description: command.description,
+              reviewed: command.reviewed,
+              attributes: command.attributes,
+            }),
+          };
+          break;
+        }
+        case "draft.clear":
+          await (await this.state()).clearDraft(command.projectId);
+          value = { kind: "draft", draft: null };
+          break;
+        case "activity.list":
+          value = { kind: "activity", entries: await (await this.state()).listActivity() };
+          break;
         default: {
           const exhaustive: never = command;
           throw new Error(`Unhandled command ${exhaustive}`);
@@ -217,15 +272,23 @@ export class DesktopService {
       }
       return { ok: true, value };
     } catch (error) {
-      if (error instanceof AppError)
-        return { ok: false, code: error.code, message: error.message };
-      // Do not leak file paths, imported content, or raw exceptions through transports.
-      return {
-        ok: false,
-        code: "LOCAL_IO_ERROR",
-        message:
-          "本地操作失败，请检查磁盘空间和目录权限。未提交的修改不会显示为已保存。",
-      };
+      const failed = error instanceof AppError
+        ? { ok: false as const, code: error.code, message: error.message }
+        : {
+            ok: false as const,
+            code: "LOCAL_IO_ERROR",
+            message:
+              "本地操作失败，请检查磁盘空间和目录权限。未提交的修改不会显示为已保存。",
+          };
+      const hint =
+        describeImportFailure(failed.code) ??
+        (failed.code === "LOCAL_IO_ERROR"
+          ? "请确认项目库所在磁盘未满，并且当前用户对应用数据目录有读写权限。"
+          : undefined);
+      await (await this.state())
+        .record("error", failed.code, failed.message, hint)
+        .catch(() => undefined);
+      return failed;
     }
   }
 }

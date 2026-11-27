@@ -1,10 +1,10 @@
-# 语义工作台 Ontology Workbench · 0.6.0-dev.1
+# 语义工作台 Ontology Workbench · 0.7.0-dev.1
 
 基于 [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology)（Apache-2.0）的独立 Windows 桌面软件（Electron），内置本地 AI，开箱即用。不是 NVIDIA 官方产品。
 
 ## 下载安装（从 GitHub Releases）
 
-1. 打开本仓库右侧的 **Releases**（或访问 `https://github.com/gatesenman/ontology-workbench/releases`），选择最新版本，例如 `v0.6.0-dev.1`。
+1. 打开本仓库右侧的 **Releases**（或访问 `https://github.com/gatesenman/ontology-workbench/releases`），选择最新版本，例如 `v0.7.0-dev.1`。
 2. 在 **Assets** 中下载其一：
    - `Ontology-Workbench-Dev-<版本>-win-x64.exe`：安装程序（推荐）。双击运行，可选择安装目录，会创建桌面快捷方式；卸载不会删除你的项目数据。
    - `Ontology-Workbench-Dev-<版本>-win-x64.zip`：解压即用版。完整解压后运行 `语义工作台 Ontology Workbench.exe`。
@@ -18,7 +18,7 @@
 ## 构建与发布（开发者）
 
 - 推送到 `main` 或提交 PR：`CI` 工作流运行 `npm ci`、`npm run build`、`npm test`。
-- 推送 `v*` 标签（如 `v0.6.0-dev.1`）：`Release` 工作流从官方源码（固定 SHA256）交叉编译 llama.cpp b12359 Windows CPU 引擎（通用 + AVX2），下载固定提交的 Qwen2.5-1.5B-Instruct Q4_K_M 并校验 SHA256，在 windows-latest 上用 electron-builder 生成 NSIS 安装程序与 ZIP，逐字节核对安装包/ZIP 载荷，生成 `SHA256SUMS.txt`，并创建 Release（`-dev` 等带连字符的标签标记为预发布）。
+- 推送 `v*` 标签（如 `v0.7.0-dev.1`）：`Release` 工作流从官方源码（固定 SHA256）交叉编译 llama.cpp b12359 Windows CPU 引擎（通用 + AVX2），下载固定提交的 Qwen2.5-1.5B-Instruct Q4_K_M 并校验 SHA256，在 windows-latest 上用 electron-builder 生成 NSIS 安装程序与 ZIP，逐字节核对安装包/ZIP 载荷，生成 `SHA256SUMS.txt`，并创建 Release（`-dev` 等带连字符的标签标记为预发布）。
 - 本地构建说明见 `BUILD-DESKTOP.zh-CN.md`。模型权重和推理引擎二进制不存放在本仓库中。
 
 ## 许可
@@ -28,6 +28,9 @@ Apache-2.0，见 `LICENSE` 与 `NOTICE`；上游归属与许可见 `resources/up
 ---
 
 ## 历史迭代说明
+
+### 0.7.0-dev.1
+首次启动入门向导、未保存草稿恢复、本地模型故障说明、详情面板与快捷键补齐、导入/导出文件名对 Windows 路径更稳妥。安装与 SmartScreen 说明见使用指南。仍为未签名开发测试版，不是正式企业发行。
 
 连接真实 desktop 后端的视觉重构迭代，不是4362概念原型、不是新安装器。冻结包与0.5.0基线保留，不代表Windows/企业正式版通过。
 

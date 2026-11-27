@@ -89,6 +89,11 @@ it("real desktop controls create/edit/persist a synthetic project and show key-f
     });
     expect(document.querySelector(".native-desktop")).not.toBeNull();
     expect(typeof desktopAction).toBe("function");
+    await until(() => document.querySelector(".starter-strip, .first-run-empty"));
+    expect(document.body.textContent).toMatch(/欢迎使用语义工作台|本机还没有项目/);
+    const menuLabels = [...document.querySelectorAll(".desktop-menu button")].map((b) => b.textContent);
+    expect(menuLabels.some((t) => t.includes("完整项目备份"))).toBe(true);
+    expect(menuLabels.some((t) => t.includes("最近操作与故障"))).toBe(true);
     await act(async () => desktopAction("new"));
     expect(document.querySelector('[role="dialog"]').textContent).toContain("新建本地项目");
     await act(async () => [...document.querySelectorAll('[role="dialog"] button')].find(b => b.textContent === "取消").click());
@@ -204,7 +209,7 @@ it("real desktop controls create/edit/persist a synthetic project and show key-f
     ).find((b) => b.textContent.includes("模型生成"));
     await act(async () => ai.click());
     await until(() => document.querySelector(".ai-table-list"));
-    expect(document.querySelector(".context-inspector")).toBeNull();
+    expect(document.querySelector(".context-inspector").textContent).toContain("模型生成说明");
     await act(async () =>
       document.querySelector(".ai-table-list input").click(),
     );

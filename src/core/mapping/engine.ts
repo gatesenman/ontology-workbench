@@ -1,3 +1,4 @@
+import { safeDownloadName } from "../filenames.js";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { AppError, projectSchema, validateModel, validateProject, MAX_FILE_BYTES } from "../model.js";
@@ -139,7 +140,7 @@ export class MappingEngine {
             const text = JSON.stringify({ format: "ontology-workbench-project", version: 1, project: safe }, null, 2);
             if (Buffer.byteLength(text) > MAX_FILE_BYTES)
                 throw new AppError("EXPORT_LIMIT", "项目备份超过20MiB，请拆分项目。");
-            return { kind: "export", filename: `workbench-${p.id.slice(0, 8)}.owproject`, text, excludedSampleValues: excluded };
+            return { kind: "export", filename: safeDownloadName(p.name, `workbench-${p.id.slice(0, 8)}`, "owproject"), text, excludedSampleValues: excluded };
         }
         if (c.kind === "mapping.start") {
             if (this.jobs.has(c.id))

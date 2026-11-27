@@ -6,6 +6,7 @@ import { ModelSettings } from "./ai/settings.js";
 import type { SecretProtector } from "./ai/settings.js";
 import { GenerationEngine } from "./ai/engine.js";
 import { ApplicationHealth } from "./health.js";
+import { WorkspaceState } from "./workspace-state.js";
 export async function createRuntime(
   root: string,
   options: {
@@ -45,7 +46,9 @@ export async function createRuntime(
       );
     }
   }
-  const service=new DesktopService(store,generation,health);
+  const workspace = new WorkspaceState(path.join(root, "workspace-state"));
+  await workspace.init().catch(() => undefined);
+  const service=new DesktopService(store,generation,health,workspace);
   if(health.current().status!=="blocked")await service.mappings.init();
   return {
     health,

@@ -14,6 +14,8 @@ export function applicationMenu(send: (action: DesktopAction) => void): MenuItem
       command("保存修改", "save", "CmdOrCtrl+S"),
       command("导出本体 YAML…", "export", "CmdOrCtrl+Shift+E"),
       command("完整项目备份…", "backup", "CmdOrCtrl+Shift+S"),
+      { type: "separator" },
+      command("关闭当前项目", "close"),
       { type: "separator" }, { role: "quit", label: "退出" },
     ] },
     { label: "编辑(&E)", submenu: [
@@ -33,7 +35,9 @@ export function applicationMenu(send: (action: DesktopAction) => void): MenuItem
       { role: "zoomOut", label: "缩小" }, { role: "togglefullscreen", label: "全屏" },
     ] },
     { label: "帮助(&H)", submenu: [
-      command("系统诊断", "diagnostics"), command("使用指南与关于", "about", "F1"),
+      command("系统诊断", "diagnostics"),
+      command("最近操作与故障", "activity"),
+      command("使用指南与关于", "about", "F1"),
     ] },
   ];
 }

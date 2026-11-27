@@ -1,10 +1,10 @@
-# 0.6.0-dev.1 桌面候选构建说明
+# 0.7.0-dev.1 桌面候选构建说明
 
 这是独立 Electron 桌面软件，不是浏览器预览交付。仍是未签名测试版；未完成 Windows 原生安装、升级、卸载及在线模型验收，不能称正式企业发行。
 
 ## 用户拿什么
 
-- `release-v11/Ontology-Workbench-Dev-0.6.0-dev.1-win-x64.exe`：NSIS 安装器（可选目录、创建快捷方式，卸载不删除项目数据）。
+- `release-v11/Ontology-Workbench-Dev-0.7.0-dev.1-win-x64.exe`：NSIS 安装器（可选目录、创建快捷方式，卸载不删除项目数据）。
 - 同名 `.zip`：解压即用目录包；解压全部内容后运行 `语义工作台 Ontology Workbench.exe`。不是单文件 portable EXE；不承诺项目数据跟随 U 盘移动。
 - `release-v11/win-unpacked/`：未压缩 Windows 程序目录，与安装器/ZIP 的应用文件逐字节核对。
 - `release-v11/linux-unpacked/ontology-workbench-desktop`：Linux 可运行程序，供本机 Electron GUI 走查，不是 Windows 原生验收。

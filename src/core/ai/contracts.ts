@@ -16,7 +16,7 @@ export const modelConfigSchema = z
   .strict();
 export type ModelConfig = z.infer<typeof modelConfigSchema>;
 export const configStatusSchema = z.object({
-  mode:z.enum(["local","online"]).default("online"),
+  mode:z.enum(["local","online"]).default("local"),
   local:localStateSchema.optional(),
   config: modelConfigSchema.extend({ model: z.string().max(200) }),
   hasKey: z.boolean(),
@@ -26,7 +26,7 @@ export const configStatusSchema = z.object({
 });
 export type ConfigStatus = z.infer<typeof configStatusSchema>;
 export const planSchema = z.object({
-  mode:z.enum(["local","online"]).default("online"),
+  mode:z.enum(["local","online"]).default("local"),
   readiness: z.enum(["offline", "sendable"]),
   blockingReasons: z.array(z.string()),
   id: z.uuid(),

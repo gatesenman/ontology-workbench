@@ -8,6 +8,7 @@ import { aiCommands, aiReplies } from "./ai/contracts.js";
 import type { AiReply } from "./ai/contracts.js";
 import { MAX_FILE_BYTES, projectSchema } from "./model.js";
 import type { Project, ProjectSummary } from "./model.js";
+import type { ActivityEntry, TermDraft, WorkspacePrefs } from "./workspace-state.js";
 const projectId = z.uuid();
 export const commandSchema = z.discriminatedUnion("kind", [
   ...aiCommands,
@@ -55,6 +56,33 @@ export const commandSchema = z.discriminatedUnion("kind", [
     .strict(),
   z.object({ kind: z.literal("export"), id: projectId }).strict(),
   z.object({ kind: z.literal("recover"), id: projectId }).strict(),
+  z.object({ kind: z.literal("prefs.get") }).strict(),
+  z.object({ kind: z.literal("prefs.set"), guideDismissed: z.boolean() }).strict(),
+  z.object({ kind: z.literal("draft.get"), projectId }).strict(),
+  z
+    .object({
+      kind: z.literal("draft.save"),
+      projectId,
+      projectRevision: z.number().int().nonnegative(),
+      termId: z.string().min(1).max(512),
+      name: z.string().trim().min(1).max(512),
+      description: z.string().max(20_000),
+      reviewed: z.boolean(),
+      attributes: z
+        .array(
+          z
+            .object({
+              id: z.string().min(1).max(512),
+              name: z.string().trim().min(1).max(512),
+              description: z.string().max(20_000),
+            })
+            .strict(),
+        )
+        .max(20_000),
+    })
+    .strict(),
+  z.object({ kind: z.literal("draft.clear"), projectId }).strict(),
+  z.object({ kind: z.literal("activity.list") }).strict(),
 ]);
 export type Command = z.infer<typeof commandSchema>;
 export type Reply =
@@ -73,7 +101,10 @@ export type Reply =
       filename: string;
       text: string;
       excludedSampleValues: number;
-    };
+    }
+  | { kind: "prefs"; prefs: WorkspacePrefs }
+  | { kind: "draft"; draft: TermDraft | null }
+  | { kind: "activity"; entries: ActivityEntry[] };
 export type Result =
   { ok: true; value: Reply } | { ok: false; code: string; message: string };
 export type Bridge = {

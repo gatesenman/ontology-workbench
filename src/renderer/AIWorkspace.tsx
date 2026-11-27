@@ -10,6 +10,7 @@ import type {
 } from "../core/ai/contracts.js";
 import type { Command } from "../core/protocol.js";
 import { execute, mode } from "./bridge.js";
+import { localEngineGuidance, startingGuidance } from "../core/ai/local-guidance.js";
 
 const labels: Record<GenerationJob["status"], string> = {
   queued: "已排队",
@@ -48,6 +49,7 @@ export function AIWorkspace({
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
+  const [startClock, setStartClock] = useState(0);
   const inFlight = jobs.some(active);
   async function call(command: Command) {
     const result = await execute(command);
@@ -89,6 +91,15 @@ export function AIWorkspace({
     setConsent(false);
     setInstructions("");
   }, [project.id, project.revision]);
+  useEffect(() => {
+    if (status?.local?.state !== "starting") {
+      setStartClock(0);
+      return;
+    }
+    const origin = Date.now();
+    const timer = window.setInterval(() => setStartClock(Date.now() - origin), 1000);
+    return () => window.clearInterval(timer);
+  }, [status?.local?.state]);
   const invalidate = () => {
     setPlan(null);
     setConsent(false);
@@ -243,8 +254,15 @@ export function AIWorkspace({
                 }
                 spin={status.local?.state === "starting"}
               />
-              {status.local?.detail}
+              {status.local?.state === "starting" && startClock
+                ? startingGuidance(startClock)
+                : status.local?.detail}
             </p>
+            {localEngineGuidance(status.local?.errorCode) && (
+              <p role="alert" className="warning-text">
+                {localEngineGuidance(status.local?.errorCode)}
+              </p>
+            )}
             <p className="muted">
               {status.local?.engine} · CPU · 无需密钥、模型 ID
               或本机服务地址。结构仅交给本机进程，不发送至外部。轻量模型只给待审核建议，不能替代专业审查。

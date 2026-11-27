@@ -34,4 +34,11 @@ it('candidate packaging uses a fresh output and includes offline engine/model wi
   expect(pkg.build.win.extraResources[0].to).toBe('local-inference/engines/win32-x64');
   expect(pkg.build.afterPack).toBe('scripts/link-packaged-model.cjs');
   expect(pkg.build.nsis.deleteAppDataOnUninstall).toBe(false);
+  expect(pkg.build.nsis.createDesktopShortcut).toBe(true);
+  const readme = await fs.readFile('README.md','utf8');
+  const faq = await fs.readFile('user-guide/02-常见问题.txt','utf8');
+  expect(readme).toMatch(/GitHub Actions/);
+  expect(faq).toMatch(/SmartScreen/);
+  expect(faq).toMatch(/APPDATA/);
+  expect(faq).toContain('不会删除项目数据');
 });

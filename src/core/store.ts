@@ -7,7 +7,7 @@ import type { Project, ProjectSummary } from "./model.js";
 
 export class ProjectStore {
   private pending: Promise<unknown> = Promise.resolve();
-  constructor(private readonly root: string) {}
+  constructor(readonly root: string) {}
   async init(): Promise<void> {
     await fs.mkdir(this.root, { recursive: true, mode: 0o700 });
     const stat = await fs.lstat(this.root);

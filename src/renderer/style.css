@@ -1537,3 +1537,34 @@ summary:focus-visible {
 .document-tabs { flex-wrap:wrap; height:auto; min-height:37px; }
 .ai-scope-details { padding:7px 0; color:#556578; font-size:13px; border-bottom:1px solid #dbe3eb; }
 .ai-scope-details p { padding:6px 0; }
+
+.starter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.starter-strip .starter-actions button,
+.first-run-empty .starter-actions button {
+  margin: 0;
+}
+.activity-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  max-height: min(50vh, 420px);
+  overflow: auto;
+}
+.activity-list li {
+  border-top: 1px solid var(--line, #e3e6eb);
+  padding: 8px 0;
+}
+.activity-list time {
+  display: block;
+  color: #6b717a;
+  font-size: 12px;
+}
+.activity-list li.error strong { color: #8a1f11; }
+.mapping-workspace.inspector-collapsed {
+  grid-template-columns: 1fr;
+}
