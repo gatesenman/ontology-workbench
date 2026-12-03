@@ -1,0 +1,53 @@
+# 语义工作台 Ontology Workbench · 0.7.0-dev.1
+
+[English](README.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md)
+
+基于 [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology)（Apache-2.0）的独立 Windows 桌面软件（Electron），内置本地 AI，开箱即用。不是 NVIDIA 官方产品。
+
+**最新发行版:** [v0.7.0-dev.1](https://github.com/gatesenman/ontology-workbench/releases/tag/v0.7.0-dev.1) (预发布)
+
+基于 [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology)（Apache-2.0）的独立 Windows 桌面软件（Electron），内置本地 AI，开箱即用。不是 NVIDIA 官方产品。
+
+1. 打开本仓库右侧的 **Releases**（或访问 `https://github.com/gatesenman/ontology-workbench/releases`），选择最新版本，例如 `v0.7.0-dev.1`。
+2. 在 **Assets** 中下载其一：
+- `Ontology-Workbench-Dev-<版本>-win-x64.exe`：安装程序（推荐）。双击运行，可选择安装目录，会创建桌面快捷方式；卸载不会删除你的项目数据。
+- `Ontology-Workbench-Dev-<版本>-win-x64.zip`：解压即用版。完整解压后运行 `语义工作台 Ontology Workbench.exe`。
+3. （可选）用 `SHA256SUMS.txt` 校验：PowerShell 中执行 `Get-FileHash .\文件名 -Algorithm SHA256`，与文件中的值比对。
+
+说明：
+- 安装包约 1.2 GB，已内置 Electron 运行时、SQLite、Qwen2.5-1.5B 本地模型和 CPU 推理引擎，无需另装 Node/Python/数据库/AI。在线模型仅在应用内预览并经你同意后才会使用。
+- 安装包由 GitHub Actions（`.github/workflows/release.yml`）在 Windows 构建机上自动构建、测试和校验后发布，不是手动上传的本地包。
+- 这是**未签名的开发测试版**：Windows 可能弹出 SmartScreen 提示（点“更多信息 → 仍要运行”）。尚未完成 Windows 实机安装/升级/卸载人工验收，不是正式企业发行版。
+
+## 界面截图
+
+本仓库目前没有真实的产品界面截图，撰写本文档时也无法从软件中采集到官方界面。此处为占位说明，待有真实截图后再补充。请不要把图标、徽章或生成的模拟界面当作产品截图。
+
+## 安装
+
+1. 打开本仓库右侧的 **Releases**（或访问 `https://github.com/gatesenman/ontology-workbench/releases`），选择最新版本，例如 `v0.7.0-dev.1`。
+2. 在 **Assets** 中下载其一：
+   - `Ontology-Workbench-Dev-<版本>-win-x64.exe`：安装程序（推荐）。双击运行，可选择安装目录，会创建桌面快捷方式；卸载不会删除你的项目数据。
+   - `Ontology-Workbench-Dev-<版本>-win-x64.zip`：解压即用版。完整解压后运行 `语义工作台 Ontology Workbench.exe`。
+3. （可选）用 `SHA256SUMS.txt` 校验：PowerShell 中执行 `Get-FileHash .\文件名 -Algorithm SHA256`，与文件中的值比对。
+
+说明：
+- 安装包约 1.2 GB，已内置 Electron 运行时、SQLite、Qwen2.5-1.5B 本地模型和 CPU 推理引擎，无需另装 Node/Python/数据库/AI。在线模型仅在应用内预览并经你同意后才会使用。
+- 安装包由 GitHub Actions（`.github/workflows/release.yml`）在 Windows 构建机上自动构建、测试和校验后发布，不是手动上传的本地包。
+- 这是**未签名的开发测试版**：Windows 可能弹出 SmartScreen 提示（点“更多信息 → 仍要运行”）。尚未完成 Windows 实机安装/升级/卸载人工验收，不是正式企业发行版。
+
+## 相关文档
+
+- [许可证文件](LICENSE)
+
+## 贡献
+
+欢迎通过 Issue 和 Pull Request 参与，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。参与时请遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
+
+## 安全
+
+请通过 [GitHub Security Advisories](https://github.com/gatesenman/ontology-workbench/security/advisories/new) 私下报告安全漏洞，不要在公开 Issue 中报告。详见 [SECURITY.md](SECURITY.md)。
+
+## 许可证
+
+本项目使用 Apache-2.0 许可证。详见 [LICENSE](LICENSE) 文件。
