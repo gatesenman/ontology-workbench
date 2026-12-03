@@ -10,7 +10,17 @@ Ontology Workbench (语义工作台) — a desktop app based on NVIDIA/auto-onto
 
 ## Screenshots
 
-This repository does not yet include real product screenshots, and no official UI capture was available when this document was written. This section is a placeholder so screenshots can be added when they exist. Please do not treat icons, badges, or generated mockups as product screenshots.
+![Welcome and empty local project list, with the getting-started guide](docs/screenshots/01-welcome.png)
+
+*Welcome and empty local project list, with the getting-started guide*
+
+![New local project dialog: project name, Cancel, and Create and open](docs/screenshots/02-new-project.png)
+
+*New local project dialog: project name, Cancel, and Create and open*
+
+![User guide and about dialog, with workflow notes and licenses](docs/screenshots/03-user-guide.png)
+
+*User guide and about dialog, with workflow notes and licenses*
 
 ## Installation
 
