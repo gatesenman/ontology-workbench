@@ -10,7 +10,17 @@
 
 ## Screenshots
 
-Dieses Repository enthält noch keine echten Produkt-Screenshots, und bei der Erstellung dieses Dokuments lag auch kein offizieller UI-Mitschnitt vor. Dieser Abschnitt ist ein Platzhalter und soll ergänzt werden, sobald echte Aufnahmen vorliegen. Icons, Badges oder generierte Mockups sind keine Produkt-Screenshots.
+![Willkommensseite und leere lokale Projektliste mit Einstiegsleitfaden](docs/screenshots/01-welcome.png)
+
+*Willkommensseite und leere lokale Projektliste mit Einstiegsleitfaden*
+
+![Dialog „Neues lokales Projekt“: Projektname, Abbrechen sowie Erstellen und öffnen](docs/screenshots/02-new-project.png)
+
+*Dialog „Neues lokales Projekt“: Projektname, Abbrechen sowie Erstellen und öffnen*
+
+![Dialog „Benutzerhandbuch und Info“: Arbeitsablauf und Softwarehinweise](docs/screenshots/03-user-guide.png)
+
+*Dialog „Benutzerhandbuch und Info“: Arbeitsablauf und Softwarehinweise*
 
 ## Installation
 

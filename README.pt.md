@@ -10,7 +10,17 @@
 
 ## Capturas de ecrã
 
-Este repositório ainda não inclui capturas de ecrã reais do produto, e não estava disponível nenhuma captura oficial da interface quando este documento foi escrito. Esta secção é um marcador de posição para quando existirem capturas reais. Não trate ícones, crachás ou maquetes geradas como capturas do produto.
+![Ecrã de boas-vindas e lista local de projetos vazia, com o guia inicial](docs/screenshots/01-welcome.png)
+
+*Ecrã de boas-vindas e lista local de projetos vazia, com o guia inicial*
+
+![Diálogo «Novo projeto local»: nome do projeto, Cancelar, e Criar e abrir](docs/screenshots/02-new-project.png)
+
+*Diálogo «Novo projeto local»: nome do projeto, Cancelar, e Criar e abrir*
+
+![Diálogo «Guia de utilização e acerca de»: ordem de operações e notas do software](docs/screenshots/03-user-guide.png)
+
+*Diálogo «Guia de utilização e acerca de»: ordem de operações e notas do software*
 
 ## Instalação
 

@@ -10,7 +10,17 @@
 
 ## Capturas de pantalla
 
-Este repositorio aún no incluye capturas reales del producto, y no hubo una captura oficial de la interfaz al redactar este documento. Esta sección es un marcador de posición para cuando existan capturas reales. No trate iconos, insignias ni maquetas generadas como capturas del producto.
+![Pantalla de bienvenida y lista local de proyectos vacía, con la guía de inicio](docs/screenshots/01-welcome.png)
+
+*Pantalla de bienvenida y lista local de proyectos vacía, con la guía de inicio*
+
+![Cuadro «Nuevo proyecto local»: nombre del proyecto, Cancelar y Crear y abrir](docs/screenshots/02-new-project.png)
+
+*Cuadro «Nuevo proyecto local»: nombre del proyecto, Cancelar y Crear y abrir*
+
+![Cuadro «Guía de uso y acerca de»: orden de trabajo y notas del software](docs/screenshots/03-user-guide.png)
+
+*Cuadro «Guía de uso y acerca de»: orden de trabajo y notas del software*
 
 ## Instalación
 

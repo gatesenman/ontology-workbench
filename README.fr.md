@@ -10,7 +10,17 @@
 
 ## Captures d'écran
 
-Ce dépôt ne contient pas encore de captures d'écran réelles du produit, et aucune capture officielle de l'interface n'était disponible lors de la rédaction. Cette section est un espace réservé, à compléter lorsque des captures existeront. N'utilisez pas des icônes, badges ou maquettes générées comme captures du produit.
+![Écran d'accueil et liste locale de projets vide, avec le guide de démarrage](docs/screenshots/01-welcome.png)
+
+*Écran d'accueil et liste locale de projets vide, avec le guide de démarrage*
+
+![Boîte « Nouveau projet local » : nom du projet, Annuler, et Créer et ouvrir](docs/screenshots/02-new-project.png)
+
+*Boîte « Nouveau projet local » : nom du projet, Annuler, et Créer et ouvrir*
+
+![Boîte « Guide d'utilisation et à propos » : ordre des opérations et notes sur le logiciel](docs/screenshots/03-user-guide.png)
+
+*Boîte « Guide d'utilisation et à propos » : ordre des opérations et notes sur le logiciel*
 
 ## Installation
 
