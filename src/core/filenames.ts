@@ -5,7 +5,7 @@ const UNSAFE = /[<>:"/\\|?*\u0000-\u001f]/g;
 
 /** Last path segment of a user-supplied name, whether POSIX or Windows. */
 export function importBasename(filename: string): string {
-  return filename.replace(/^.*[/\\]/, "").trim();
+  return filename.replace(/^.*[/\\]/, "").trim().replace(/[.\s]+$/g, "");
 }
 
 export function isOwprojectName(filename: string): boolean {
