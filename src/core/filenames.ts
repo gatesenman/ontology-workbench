@@ -18,7 +18,7 @@ export function isOwprojectName(filename: string): boolean {
  * Never returns path separators or reserved Windows device names.
  */
 export function safeDownloadName(title: string, fallbackStem: string, extension: string): string {
-  const ext = extension.replace(/^\./, "").replace(UNSAFE, "");
+  const ext = extension.replace(/^\./, "").replace(UNSAFE, "").trim();
   let stem = title
     .normalize("NFKC")
     .replace(UNSAFE, "_")
