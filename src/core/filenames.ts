@@ -30,6 +30,7 @@ export function safeDownloadName(title: string, fallbackStem: string, extension:
   }
   const safeFallback = fallbackStem.replace(UNSAFE, "_") || "ontology";
   if (!stem) stem = safeFallback;
+  if (!ext) return stem;
   return `${stem}.${ext}`;
 }
 
