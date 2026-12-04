@@ -5,7 +5,7 @@ const UNSAFE = /[<>:"/\\|?*\u0000-\u001f]/g;
 
 /** Last path segment of a user-supplied name, whether POSIX or Windows. */
 export function importBasename(filename: string): string {
-  return filename.replace(/^.*[/\\]/, "").trim();
+  return filename.replace(/^.*[/\\]/, "").trim().replace(/[.\s]+$/g, "");
 }
 
 export function isOwprojectName(filename: string): boolean {
@@ -18,7 +18,7 @@ export function isOwprojectName(filename: string): boolean {
  * Never returns path separators or reserved Windows device names.
  */
 export function safeDownloadName(title: string, fallbackStem: string, extension: string): string {
-  const ext = extension.replace(/^\./, "").replace(UNSAFE, "");
+  const ext = extension.replace(/^\./, "").replace(UNSAFE, "").trim();
   let stem = title
     .normalize("NFKC")
     .replace(UNSAFE, "_")
@@ -28,8 +28,10 @@ export function safeDownloadName(title: string, fallbackStem: string, extension:
   if (!stem || WINDOWS_RESERVED.test(stem) || /^\.+$/.test(stem)) {
     stem = fallbackStem;
   }
-  const safeFallback = fallbackStem.replace(UNSAFE, "_") || "ontology";
-  if (!stem) stem = safeFallback;
+  let safeFallback = fallbackStem.replace(UNSAFE, "_") || "ontology";
+  if (WINDOWS_RESERVED.test(safeFallback) || /^\.+$/.test(safeFallback)) safeFallback = "ontology";
+  if (!stem || WINDOWS_RESERVED.test(stem) || /^\.+$/.test(stem)) stem = safeFallback;
+  if (!ext) return stem;
   return `${stem}.${ext}`;
 }
 
