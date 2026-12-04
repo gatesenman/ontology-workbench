@@ -28,8 +28,9 @@ export function safeDownloadName(title: string, fallbackStem: string, extension:
   if (!stem || WINDOWS_RESERVED.test(stem) || /^\.+$/.test(stem)) {
     stem = fallbackStem;
   }
-  const safeFallback = fallbackStem.replace(UNSAFE, "_") || "ontology";
-  if (!stem) stem = safeFallback;
+  let safeFallback = fallbackStem.replace(UNSAFE, "_") || "ontology";
+  if (WINDOWS_RESERVED.test(safeFallback) || /^\.+$/.test(safeFallback)) safeFallback = "ontology";
+  if (!stem || WINDOWS_RESERVED.test(stem) || /^\.+$/.test(stem)) stem = safeFallback;
   if (!ext) return stem;
   return `${stem}.${ext}`;
 }
