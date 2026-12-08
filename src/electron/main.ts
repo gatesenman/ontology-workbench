@@ -1,3 +1,4 @@
+import { createRequire } from 'module';
 import { applicationMenu } from "./application-menu.js";
 import { restoreWindowState } from "./window-state.js";
 import { readFileSync, writeFileSync, renameSync } from "node:fs";
@@ -220,3 +221,24 @@ if (gotLock)
       );
       app.quit();
     });
+
+/* gatesenman: version-check + online-update + copyright */
+try {
+  const __gsuRequire = createRequire(import.meta.url);
+  const __gsu = __gsuRequire("./gatesenmanUpdateBridge.cjs");
+  const __electron = __gsuRequire('electron');
+  const __pkg = __gsuRequire("../../package.json");
+  __gsu.registerGatesenmanUpdates({
+    app: __electron.app,
+    Menu: __electron.Menu,
+    dialog: __electron.dialog,
+    shell: __electron.shell,
+    ipcMain: __electron.ipcMain,
+    owner: 'gatesenman',
+    repo: "ontology-workbench",
+    productName: __pkg.productName || __pkg.name || "ontology-workbench",
+  });
+} catch (e) {
+  console.warn('[gatesenman-update] bridge failed', e);
+}
+
